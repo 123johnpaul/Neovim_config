@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# nvim-ide — open Neovim in the best available terminal.
+# Usage: nvim-ide [directory]   (defaults to $HOME)
+set -euo pipefail
+
+DIR="${1:-$HOME}"
+
+# Terminal detection order (override with $NVIM_IDE_TERMINAL)
+open_in_terminal() {
+    local dir="$1"
+    local term="${NVIM_IDE_TERMINAL:-}"
+
+    # Try explicit override first
+    if [[ -n "$term" ]] && command -v "$term" &>/dev/null; then
+        exec "$term" -- nvim "$dir"
+    fi
+
+    # Auto-detect
+    if command -v ptyxis &>/dev/null; then
+        exec ptyxis -- nvim "$dir"
+    elif command -v kgx &>/dev/null; then
+        exec kgx --working-directory="$dir" -- nvim
+    elif command -v gnome-terminal &>/dev/null; then
+        exec gnome-terminal -- nvim "$dir"
+    elif command -v kitty &>/dev/null; then
+        exec kitty nvim "$dir"
+    elif command -v alacritty &>/dev/null; then
+        exec alacritty -e nvim "$dir"
+    elif command -v ghostty &>/dev/null; then
+        exec ghostty -e nvim "$dir"
+    elif command -v wezterm &>/dev/null; then
+        exec wezterm start -- nvim "$dir"
+    else
+        echo "ERROR: No supported terminal found." >&2
+        echo "Set NVIM_IDE_TERMINAL to your terminal's binary name." >&2
+        exit 1
+    fi
+}
+
+open_in_terminal "$DIR"

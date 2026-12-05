@@ -1,0 +1,64 @@
+# Official Arch packages for the Neovim IDE setup
+# Install with: sudo pacman -S --needed $(grep -v '^#' pacman.txt | tr '\n' ' ')
+
+# Core
+neovim
+git
+base-devel
+curl
+wget
+unzip
+tar
+gzip
+
+# Search / find
+ripgrep
+fd
+fzf
+
+# Neovim integrations
+lazygit
+tree-sitter
+wl-clipboard
+luarocks
+imagemagick
+
+# Fonts (Nerd Font for icons in neo-tree / statusline)
+ttf-jetbrains-mono-nerd
+
+# Web / TypeScript / JavaScript
+nodejs
+npm
+
+# Python
+python
+python-pip
+python-pynvim
+
+# Rust (rustup manages the toolchain; conflicts with the rust package)
+rustup
+
+# C / C++
+gcc
+clang
+lldb
+gdb
+cmake
+ninja
+make
+
+# Go
+go
+delve
+
+# Java
+jdk-openjdk
+maven
+gradle
+
+# PHP
+php
+composer
+
+# C# / .NET
+dotnet-sdk

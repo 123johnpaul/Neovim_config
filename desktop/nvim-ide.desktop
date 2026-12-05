@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Neovim IDE
+Comment=LazyVim-based Neovim IDE with LSP, DAP, Git, and Claude Code
+Exec=__HOME__/.local/bin/nvim-ide %F
+Icon=nvim
+Terminal=false
+Type=Application
+Categories=Development;TextEditor;IDE;
+MimeType=text/plain;text/x-csrc;text/x-c++src;text/x-chdr;text/x-c++hdr;text/x-python;text/x-java;text/x-go;text/x-rustsrc;text/html;text/css;text/javascript;application/json;text/x-yaml;text/x-toml;text/x-shellscript;
+Keywords=neovim;nvim;vim;editor;code;ide;
+StartupNotify=true
+StartupWMClass=kgx

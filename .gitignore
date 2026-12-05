@@ -1,0 +1,13 @@
+# Do NOT ignore lazy-lock.json — commit it for reproducible plugin versions
+
+# Editor swap / backup files
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+nvim/.DS_Store
+
+# Generated desktop entry (written with real home path at install time)
+desktop/nvim-ide-generated.desktop
